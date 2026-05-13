@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurum Bistro - تجربة طعام لا تُنسى</title>
+    <link rel="stylesheet" href="bistro-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <h1>Aurum <span>Bistro</span></h1>
+            </div>
+            <nav id="nav-menu">
+                <a href="#home">الرئيسية</a>
+                <a href="#menu">المنيو</a>
+                <a href="#chef-special">طبق اليوم</a>
+                <a href="#reservation">احجز طاولة</a>
+                <a href="#gallery">معرض الصور</a>
+            </nav>
+            <div class="header-actions">
+                <button id="music-toggle"><i class="fas fa-music"></i></button>
+                <button id="menu-toggle" class="menu-btn"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- موسيقى خلفية -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>حيث <span>الذهب</span> يُطهى</h2>
+                <p>تجربة طعام فرنسية-مصرية معاصرة في قلب الدقهلية. مكونات طازجة، وصفات سرية، وأجواء لا تُنسى</p>
+                <div class="hero-buttons">
+                    <a href="#reservation" class="btn-primary">احجز طاولتك الآن</a>
+                    <a href="#menu" class="btn-secondary">تصفح المنيو</a>
+                </div>
+                <div class="happy-hour">
+                    <i class="fas fa-clock"></i>
+                    <span>Happy Hour يومياً من 5م - 7م | خصم 25%</span>
+                    <div id="happy-countdown"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- طبق اليوم -->
+    <section id="chef-special" class="chef-special">
+        <div class="container">
+            <h2 class="section-title">طبق الشيف اليوم</h2>
+            <div class="special-card" id="daily-special">
+                <!-- بيتملا من الجافاسكريبت -->
+            </div>
+        </div>
+    </section>
+
+    <!-- المنيو التفاعلي -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2 class="section-title">قائمة طعامنا</h2>
+            <div class="menu-filters">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="main">أطباق رئيسية</button>
+                <button class="filter-btn" data-filter="appetizer">مقبلات</button>
+                <button class="filter-btn" data-filter="dessert">حلويات</button>
+                <button class="filter-btn" data-filter="vegan"><i class="fas fa-leaf"></i> نباتي</button>
+            </div>
+            <div class="menu-grid" id="menu-grid">
+                <!-- الأطباق بتتحط من الجافاسكريبت -->
+            </div>
+            <button id="qr-btn" class="qr-btn"><i class="fas fa-qrcode"></i> اعرض QR المنيو</button>
+        </div>
+    </section>
+
+    <!-- حجز طاولة تفاعلي -->
+    <section id="reservation" class="reservation">
+        <div class="container">
+            <h2 class="section-title">احجز طاولتك</h2>
+            <div class="reservation-box">
+                <div class="table-map">
+                    <h3>اختر طاولتك</h3>
+                    <div class="tables">
+                        <div class="table" data-table="1">1 <span>لشخصين</span></div>
+                        <div class="table" data-table="2">2 <span>لـ4 أشخاص</span></div>
+                        <div class="table booked" data-table="3">3 <span>محجوزة</span></div>
+                        <div class="table" data-table="4">4 <span>VIP</span></div>
+                        <div class="table" data-table="5">5 <span>لشخصين</span></div>
+                        <div class="table" data-table="6">6 <span>لـ6 أشخاص</span></div>
+                    </div>
+                </div>
+                <form id="reserveForm" class="reserve-form">
+                    <h3>بيانات الحجز</h3>
+                    <input type="text" id="res-name" placeholder="الاسم" required>
+                    <input type="tel" id="res-phone" placeholder="الموبايل" required>
+                    <input type="date" id="res-date" required>
+                    <input type="time" id="res-time" required>
+                    <input type="hidden" id="res-table" required>
+                    <p id="selected-table-text">لم تختار طاولة بعد</p>
+                    <button type="submit" class="btn-primary">تأكيد الحجز على واتساب</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- معرض انستجرام -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">تابعنا على انستجرام @AurumBistro</h2>
+            <div class="insta-grid">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400" alt="طبق">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400" alt="طبق">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400" alt="طبق">
+                <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400" alt="طبق">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400" alt="طبق">
+                <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400" alt="طبق">
+            </div>
+        </div>
+    </section>
+
+    <!-- QR Modal -->
+    <div id="qr-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>امسح الكود لعرض المنيو</h3>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://aurumbistro.com/menu" alt="QR Code">
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Aurum Bistro. أجا، الدقهلية | 01000000000</p>
+        </div>
+    </footer>
+
+    <script src="bistro-script.js"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurum Bistro - تجربة طعام لا تُنسى</title>
+    <link rel="stylesheet" href="bistro-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <h1>Aurum <span>Bistro</span></h1>
+            </div>
+            <nav id="nav-menu">
+                <a href="#home">الرئيسية</a>
+                <a href="#menu">المنيو</a>
+                <a href="#chef-special">طبق اليوم</a>
+                <a href="#reservation">احجز طاولة</a>
+                <a href="#gallery">معرض الصور</a>
+            </nav>
+            <div class="header-actions">
+                <button id="music-toggle"><i class="fas fa-music"></i></button>
+                <button id="menu-toggle" class="menu-btn"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- موسيقى خلفية -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>حيث <span>الذهب</span> يُطهى</h2>
+                <p>تجربة طعام فرنسية-مصرية معاصرة في قلب الدقهلية. مكونات طازجة، وصفات سرية، وأجواء لا تُنسى</p>
+                <div class="hero-buttons">
+                    <a href="#reservation" class="btn-primary">احجز طاولتك الآن</a>
+                    <a href="#menu" class="btn-secondary">تصفح المنيو</a>
+                </div>
+                <div class="happy-hour">
+                    <i class="fas fa-clock"></i>
+                    <span>Happy Hour يومياً من 5م - 7م | خصم 25%</span>
+                    <div id="happy-countdown"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- طبق اليوم -->
+    <section id="chef-special" class="chef-special">
+        <div class="container">
+            <h2 class="section-title">طبق الشيف اليوم</h2>
+            <div class="special-card" id="daily-special">
+                <!-- بيتملا من الجافاسكريبت -->
+            </div>
+        </div>
+    </section>
+
+    <!-- المنيو التفاعلي -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2 class="section-title">قائمة طعامنا</h2>
+            <div class="menu-filters">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="main">أطباق رئيسية</button>
+                <button class="filter-btn" data-filter="appetizer">مقبلات</button>
+                <button class="filter-btn" data-filter="dessert">حلويات</button>
+                <button class="filter-btn" data-filter="vegan"><i class="fas fa-leaf"></i> نباتي</button>
+            </div>
+            <div class="menu-grid" id="menu-grid">
+                <!-- الأطباق بتتحط من الجافاسكريبت -->
+            </div>
+            <button id="qr-btn" class="qr-btn"><i class="fas fa-qrcode"></i> اعرض QR المنيو</button>
+        </div>
+    </section>
+
+    <!-- حجز طاولة تفاعلي -->
+    <section id="reservation" class="reservation">
+        <div class="container">
+            <h2 class="section-title">احجز طاولتك</h2>
+            <div class="reservation-box">
+                <div class="table-map">
+                    <h3>اختر طاولتك</h3>
+                    <div class="tables">
+                        <div class="table" data-table="1">1 <span>لشخصين</span></div>
+                        <div class="table" data-table="2">2 <span>لـ4 أشخاص</span></div>
+                        <div class="table booked" data-table="3">3 <span>محجوزة</span></div>
+                        <div class="table" data-table="4">4 <span>VIP</span></div>
+                        <div class="table" data-table="5">5 <span>لشخصين</span></div>
+                        <div class="table" data-table="6">6 <span>لـ6 أشخاص</span></div>
+                    </div>
+                </div>
+                <form id="reserveForm" class="reserve-form">
+                    <h3>بيانات الحجز</h3>
+                    <input type="text" id="res-name" placeholder="الاسم" required>
+                    <input type="tel" id="res-phone" placeholder="الموبايل" required>
+                    <input type="date" id="res-date" required>
+                    <input type="time" id="res-time" required>
+                    <input type="hidden" id="res-table" required>
+                    <p id="selected-table-text">لم تختار طاولة بعد</p>
+                    <button type="submit" class="btn-primary">تأكيد الحجز على واتساب</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- معرض انستجرام -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">تابعنا على انستجرام @AurumBistro</h2>
+            <div class="insta-grid">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400" alt="طبق">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400" alt="طبق">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400" alt="طبق">
+                <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400" alt="طبق">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400" alt="طبق">
+                <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400" alt="طبق">
+            </div>
+        </div>
+    </section>
+
+    <!-- QR Modal -->
+    <div id="qr-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>امسح الكود لعرض المنيو</h3>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://aurumbistro.com/menu" alt="QR Code">
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Aurum Bistro. أ، الدقهلية | 010000000</p>
+        </div>
+    </footer>
+
+    <script src="bistro-script.js"></script>
+</body>
+</html>
